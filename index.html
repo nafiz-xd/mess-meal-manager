@@ -10,51 +10,53 @@
     --bg:#f4f7f5; --card:#ffffff; --ink:#17251d; --muted:#64766b;
     --brand:#0e7a4f; --brand-dark:#0a5c3c; --brand-soft:#e3f3ec;
     --accent:#f2a93b; --red:#c0392b; --red-soft:#fdecea; --green-soft:#e6f6ee;
-    --border:#dde6e0; --radius:14px;
+    --border:#dde6e0; --radius:16px;
     --shadow:0 2px 10px rgba(20,50,35,.06), 0 10px 30px rgba(20,50,35,.05);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-variant-numeric:tabular-nums}
   a{color:var(--brand)}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 16px 64px}
 
   /* Header */
-  header{background:linear-gradient(135deg,var(--brand-dark),var(--brand));color:#fff;padding:30px 0 26px;margin-bottom:22px}
-  .header-in{max-width:1080px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-  .logo{display:flex;align-items:center;gap:13px}
-  .logo-badge{width:48px;height:48px;border-radius:13px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
+  header{background:var(--brand);color:#fff;padding:24px 0;margin-bottom:24px}
+  .header-in{max-width:1200px;margin:0 auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-badge{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;flex:none}
   .logo-badge svg{width:27px;height:27px;fill:#fff}
-  h1{font-size:26px;letter-spacing:.2px}
+  h1{font-size:28px;font-weight:600}
   .tagline{opacity:.88;font-size:14px}
-  .month-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:7px 14px;border-radius:999px;font-size:13.5px;font-weight:600}
+  .month-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:8px 16px;border-radius:8px;font-size:14px;font-weight:600}
 
   /* Stat cards */
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:13px;margin-bottom:20px}
-  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
-  .stat .label{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:700}
-  .stat .value{font-size:24px;font-weight:800;margin-top:3px}
-  .stat .sub{font-size:12.5px;color:var(--muted)}
+  .stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .stat.lead{grid-column:span 2}
+  .stat.lead .value::after{content:"";display:block;width:48px;height:3px;background:var(--brand);border-radius:2px;margin-top:8px}
+  .stat .label{font-size:12px;color:var(--muted);font-weight:600}
+  .stat .value{font-size:24px;font-weight:600;margin-top:4px}
+  .stat .sub{font-size:12px;color:var(--muted)}
   .stat .value.brand{color:var(--brand)}
 
-  /* Tabs */
-  .tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
-  .tab{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:9px 17px;border-radius:999px;font-size:14.5px;font-weight:600;cursor:pointer;transition:.15s}
-  .tab:hover{border-color:var(--brand);color:var(--brand)}
-  .tab.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  /* Tabs — segmented control */
+  .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:16px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:4px;width:fit-content;max-width:100%}
+  .tab{border:none;background:transparent;color:var(--ink);padding:8px 16px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .15s ease,color .15s ease}
+  .tab:hover{color:var(--brand)}
+  .tab.active{background:var(--brand);color:#fff}
   .panel{display:none}
   .panel.active{display:block}
 
-  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
-  .card h2{font-size:18px;margin-bottom:4px}
-  .card h3{font-size:15.5px;margin:16px 0 8px}
-  .hint{color:var(--muted);font-size:13.5px;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:16px}
+  .card h2{font-size:20px;font-weight:600;margin-bottom:4px}
+  .card h3{font-size:16px;font-weight:600;margin:16px 0 8px}
+  .hint{color:var(--muted);font-size:14px;margin-bottom:16px}
 
   /* Forms */
   .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
-  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:5px}
-  input,select{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:15px;background:#fff;color:var(--ink)}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
   input:focus,select:focus{outline:2px solid var(--brand-soft);border-color:var(--brand)}
-  .btn{border:none;cursor:pointer;font-weight:700;font-size:14.5px;padding:10px 20px;border-radius:9px;transition:.15s;display:inline-flex;align-items:center;gap:7px}
+  .btn{border:none;cursor:pointer;font-weight:600;font-size:14px;padding:12px 20px;border-radius:8px;transition:background-color .15s ease,border-color .15s ease,color .15s ease,filter .15s ease;display:inline-flex;align-items:center;gap:8px}
   .btn-primary{background:var(--brand);color:#fff}
   .btn-primary:hover{background:var(--brand-dark)}
   .btn-accent{background:var(--accent);color:#3a2703}
@@ -62,45 +64,49 @@
   .btn-ghost{background:#fff;border:1px solid var(--border);color:var(--ink)}
   .btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
   .btn-danger{background:var(--red);color:#fff}
-  .btn-sm{padding:5px 11px;font-size:13px;border-radius:7px}
-  .icon-btn{background:none;border:none;cursor:pointer;color:var(--red);font-size:13px;font-weight:700;padding:4px 7px;border-radius:6px}
+  .btn-sm{padding:4px 12px;font-size:13px;border-radius:8px}
+  .icon-btn{background:none;border:none;cursor:pointer;color:var(--red);font-size:13px;font-weight:600;padding:4px 8px;border-radius:8px;transition:background-color .15s ease,color .15s ease}
   .icon-btn:hover{background:var(--red-soft)}
   .icon-btn.edit{color:var(--brand)}
   .icon-btn.edit:hover{background:var(--brand-soft)}
 
   /* Members */
-  .member-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:6px}
-  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);color:var(--brand-dark);font-weight:700;padding:7px 8px 7px 14px;border-radius:999px;font-size:14.5px}
-  .chip button{background:#fff;border:1px solid var(--border);color:var(--red);width:21px;height:21px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center}
+  .member-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--brand-soft);color:var(--brand-dark);font-weight:600;padding:8px 8px 8px 16px;border-radius:8px;font-size:14px}
+  .chip button{background:#fff;border:1px solid var(--border);color:var(--red);width:20px;height:20px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;transition:background-color .15s ease}
   .chip button:hover{background:var(--red-soft)}
-  .add-row{display:flex;gap:10px;flex-wrap:wrap}
+  .add-row{display:flex;gap:12px;flex-wrap:wrap}
   .add-row input{flex:1;min-width:200px}
 
   /* Tables */
   .table-scroll{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
-  th,td{padding:10px 11px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
-  th{font-size:12.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#f8faf9}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:520px}
+  th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+  th{font-size:12px;font-weight:600;color:var(--muted);background:#f8faf9}
   td.num,th.num{text-align:right}
+  td.actions{text-align:right}
   tr:last-child td{border-bottom:none}
-  tfoot td{font-weight:800;background:#f8faf9;border-top:2px solid var(--border)}
-  .badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12.5px;font-weight:800}
-  .badge-owe{background:var(--red-soft);color:var(--red)}
-  .badge-back{background:var(--green-soft);color:var(--brand-dark)}
-  .badge-zero{background:#eef1ef;color:var(--muted)}
-  .type-tag{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#eef4f1;color:var(--brand-dark)}
-  .type-tag.shared{background:#fdf0d9;color:#8a5c07}
-  .empty{color:var(--muted);text-align:center;padding:22px 10px;font-size:14.5px}
-  .meal-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 14px}
-  .note{background:#fdf8ec;border:1px solid #f0dfae;border-radius:10px;padding:12px 15px;font-size:13.5px;color:#6b5410;margin-top:14px}
-  .actions-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .history-item{border:1px solid var(--border);border-radius:11px;padding:14px 16px;margin-bottom:11px;background:#fbfcfb}
-  .history-item .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:800}
-  .history-item .meta{color:var(--muted);font-size:13.5px;margin-top:3px}
-  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:30px}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:11px 22px;border-radius:999px;font-size:14.5px;font-weight:600;opacity:0;transition:.3s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  tfoot td{font-weight:600;background:#f8faf9;border-top:2px solid var(--brand)}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600}
+  .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+  .badge-owe{color:var(--red)}
+  .badge-back{color:var(--brand-dark)}
+  .badge-zero{color:var(--muted)}
+  .type-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink)}
+  .type-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);flex:none}
+  .type-tag.shared::before{background:var(--muted)}
+  .empty{color:var(--muted);text-align:center;padding:24px 16px;font-size:14px}
+  .meal-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:8px 0 16px}
+  .note{background:#fdf8ec;border:1px solid #f0dfae;border-radius:12px;padding:12px 16px;font-size:14px;color:#6b5410;margin-top:16px}
+  .actions-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .history-item{border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;background:#fbfcfb}
+  .history-item .top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-weight:600}
+  .history-item .meta{color:var(--muted);font-size:14px;margin-top:4px}
+  footer{text-align:center;color:var(--muted);font-size:13px;margin-top:32px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;font-size:14px;font-weight:600;opacity:0;transition:opacity .3s ease,transform .3s ease;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25)}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media(max-width:560px){ h1{font-size:21px} .stat .value{font-size:20px} }
+  @media(max-width:900px){ .stats{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))} .stat.lead{grid-column:auto} }
+  @media(max-width:560px){ h1{font-size:20px} .stat .value{font-size:20px} }
 </style>
 </head>
 <body>
@@ -124,11 +130,11 @@
 
   <!-- Stats -->
   <div class="stats">
-    <div class="stat"><div class="label">Total Meals</div><div class="value" id="statMeals">0</div><div class="sub">meals this month</div></div>
-    <div class="stat"><div class="label">Meal Bazar Cost</div><div class="value" id="statMealCost">৳0</div><div class="sub">food market spending</div></div>
-    <div class="stat"><div class="label">Meal Rate</div><div class="value brand" id="statRate">৳0</div><div class="sub">cost per meal</div></div>
-    <div class="stat"><div class="label">Shared Cost</div><div class="value" id="statShared">৳0</div><div class="sub">split equally</div></div>
-    <div class="stat"><div class="label">Total Deposits</div><div class="value" id="statDeposits">৳0</div><div class="sub">money put into the fund</div></div>
+    <div class="stat lead"><div class="label">Meal rate</div><div class="value brand" id="statRate">৳0</div><div class="sub">cost per meal</div></div>
+    <div class="stat"><div class="label">Total meals</div><div class="value" id="statMeals">0</div><div class="sub">meals this month</div></div>
+    <div class="stat"><div class="label">Meal bazar cost</div><div class="value" id="statMealCost">৳0</div><div class="sub">food market spending</div></div>
+    <div class="stat"><div class="label">Shared cost</div><div class="value" id="statShared">৳0</div><div class="sub">split equally</div></div>
+    <div class="stat"><div class="label">Total deposits</div><div class="value" id="statDeposits">৳0</div><div class="sub">money put into the fund</div></div>
   </div>
 
   <!-- Tabs -->
@@ -146,7 +152,7 @@
     <div class="card">
       <h2>Enter meals for a day</h2>
       <p class="hint">Pick a date and enter how many meals each member ate that day. Half meals are allowed (e.g. 2.5). Saving the same date again updates it — so you can edit past days any time.</p>
-      <div class="form-grid" style="grid-template-columns:minmax(170px,240px) 1fr">
+      <div class="form-grid" style="grid-template-columns:minmax(170px,240px)">
         <div>
           <label for="mealDate">Date</label>
           <input type="date" id="mealDate">
@@ -293,7 +299,7 @@
   function todayStr(d){ d = d || new Date(); var m = String(d.getMonth()+1).padStart(2,"0"), day = String(d.getDate()).padStart(2,"0"); return d.getFullYear()+"-"+m+"-"+day; }
   function monthDay(day){ var d = new Date(); var m = String(d.getMonth()+1).padStart(2,"0"); return d.getFullYear()+"-"+m+"-"+String(day).padStart(2,"0"); }
   function fmtDate(s){ if(!s) return ""; var p = s.split("-"); var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; return p[2]+" "+months[parseInt(p[1],10)-1]+" "+p[0]; }
-  function money(n){ var r = Math.round(n*100)/100; var s = (r % 1 === 0) ? String(Math.round(r)) : r.toFixed(2); return "৳" + Number(s).toLocaleString("en-IN",{maximumFractionDigits:2}); }
+  function money(n){ var r = Math.round(n*100)/100; return "৳" + (r % 1 === 0 ? r.toLocaleString("en-IN") : r.toLocaleString("en-IN",{minimumFractionDigits:2, maximumFractionDigits:2})); }
   function num(n){ return (Math.round(n*100)/100).toLocaleString("en-IN",{maximumFractionDigits:2}); }
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function toast(msg){ var t = document.getElementById("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(function(){ t.classList.remove("show"); }, 2200); }
@@ -429,7 +435,7 @@
         if (v > 0){ total += v; parts.push(esc(m.name) + ": " + num(v)); }
       });
       return '<tr><td><strong>' + fmtDate(date) + '</strong></td><td class="num">' + num(total) + '</td><td>' + (parts.join(", ") || "—") + '</td>' +
-        '<td><button class="icon-btn edit" data-edit-day="' + date + '">Edit</button><button class="icon-btn" data-delete-day="' + date + '">Delete</button></td></tr>';
+        '<td class="actions"><button class="icon-btn edit" data-edit-day="' + date + '">Edit</button><button class="icon-btn" data-delete-day="' + date + '">Delete</button></td></tr>';
     }).join("");
   }
 
@@ -440,7 +446,7 @@
       return '<tr><td>' + fmtDate(b.date) + '</td><td>' + esc(b.item) + '</td>' +
         '<td><span class="type-tag' + (b.type === "shared" ? " shared" : "") + '">' + (b.type === "shared" ? "Shared" : "Meal bazar") + '</span></td>' +
         '<td>' + esc(memberName(b.paidBy)) + '</td><td class="num">' + money(b.cost) + '</td>' +
-        '<td><button class="icon-btn" data-delete-bazar="' + b.id + '">Delete</button></td></tr>';
+        '<td class="actions"><button class="icon-btn" data-delete-bazar="' + b.id + '">Delete</button></td></tr>';
     }).join("");
     $("bazarTotal").textContent = money(calc().totalBazar);
   }
@@ -450,7 +456,7 @@
     $("depositEmpty").style.display = sorted.length ? "none" : "block";
     $("depositBody").innerHTML = sorted.map(function(d){
       return '<tr><td>' + fmtDate(d.date) + '</td><td>' + esc(memberName(d.memberId)) + '</td><td class="num">' + money(d.amount) + '</td>' +
-        '<td><button class="icon-btn" data-delete-deposit="' + d.id + '">Delete</button></td></tr>';
+        '<td class="actions"><button class="icon-btn" data-delete-deposit="' + d.id + '">Delete</button></td></tr>';
     }).join("");
     $("depositTotal").textContent = money(calc().totalDeposits);
   }
@@ -464,7 +470,7 @@
       else badge = '<span class="badge badge-zero">Settled</span>';
       return '<tr><td><strong>' + esc(r.name) + '</strong></td><td class="num">' + num(r.meals) + '</td><td class="num">' + money(r.mealCost) + '</td>' +
         '<td class="num">' + money(r.sharedShare) + '</td><td class="num">' + money(r.totalCost) + '</td><td class="num">' + money(r.deposit) + '</td>' +
-        '<td class="num">' + money(r.paid) + '</td><td class="num"><strong>' + (bal < 0 ? "−" : "") + money(Math.abs(bal)).replace("−","") + '</strong></td><td>' + badge + '</td></tr>';
+        '<td class="num">' + money(r.paid) + '</td><td class="num"><strong>' + (bal < 0 ? "−" : "") + money(Math.abs(bal)) + '</strong></td><td>' + badge + '</td></tr>';
     }).join("");
     var tMeals = c.totalMeals, tCost = c.rows.reduce(function(s,r){ return s + r.totalCost; }, 0);
     var tDep = c.rows.reduce(function(s,r){ return s + r.deposit; }, 0), tPaid = c.rows.reduce(function(s,r){ return s + r.paid; }, 0);
